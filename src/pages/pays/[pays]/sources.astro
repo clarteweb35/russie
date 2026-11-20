@@ -24,7 +24,7 @@ const groupes = p.rubriques
   })
   .filter((g) => g.sources.length > 0);
 ---
-<Base title={`Sources : ${p.nom}`} marque={`Guide ${p.nom}`} {...ctx} fil={[{ label: p.nom, href: `/pays/${p.slug}` }, { label: 'Sources' }]} verifie={p.verifie} meta={false}>
+<Base description={`Sources officielles et références citées dans le guide ${p.nom} de Voyages Malins : sécurité, entrée, séjour, argent et vie sur place.`} title={`Sources : ${p.nom}`} marque={`Guide ${p.nom}`} {...ctx} fil={[{ label: p.nom, href: `/pays/${p.slug}` }, { label: 'Sources' }]} verifie={p.verifie} meta={false}>
   <h1>Sources — {p.nom}</h1>
   <p class="lead">Les informations de ce guide viennent des pages ci-dessous. Dernière recherche : {p.verifie}.</p>
 

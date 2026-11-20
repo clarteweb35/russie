@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Alert from './Alert.astro';
 import Quiz from './Quiz.astro';
 import GuideVoix from './GuideVoix.astro';
-import { url, leNomDeLangue } from '../config';
+import { url, leNomDeLangue, deNomDeLangue, resumeMeta } from '../config';
 import type { Lecon } from '../data/pays/types';
 
 interface Props {
@@ -22,7 +22,7 @@ interface Props {
 }
 const { lecon, index, prev, next, langue, base, marque, pays, menu, fil, verifie } = Astro.props;
 ---
-<Base title={`Leçon ${index + 1} — ${lecon.titre}`} marque={marque} pays={pays} menu={menu} fil={fil} verifie={verifie}>
+<Base title={`Leçon ${index + 1} — ${lecon.titre}`} description={resumeMeta(`Leçon ${index + 1} ${deNomDeLangue(langue.nom)}${pays ? ` (${pays.nom})` : ''} : ${lecon.titre}. ${lecon.intro}`)} marque={marque} pays={pays} menu={menu} fil={fil} verifie={verifie}>
   <div data-lang={langue.code}>
     <p class="src"><a href={url(base)}>← Toutes les leçons</a></p>
     <h1>Leçon {index + 1} : {lecon.titre}</h1>

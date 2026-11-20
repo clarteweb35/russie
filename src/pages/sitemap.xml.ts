@@ -6,6 +6,7 @@ import { paysComplets } from '../data/pays';
 import { monde } from '../data/monde';
 import { BUDGETS } from '../data/budget-voyage';
 import { aEssentiel } from '../data/pays/essentiel';
+import { rubriqueVide } from '../data/pays/aides';
 
 // Plan du site généré depuis les données (rubriques, leçons, pays) : aucune adresse n'est écrite à la main.
 export const GET: APIRoute = async ({ site }) => {
@@ -33,7 +34,8 @@ export const GET: APIRoute = async ({ site }) => {
     ...paysComplets.flatMap((p) => [
       `/pays/${p.slug}/sources`,
       ...(p.lecons.length > 0 ? [`/pays/${p.slug}/lecons`] : []),
-      ...p.rubriques.map((r) => `/pays/${p.slug}/${r.slug}`),
+      // Les rubriques entièrement « à documenter » sont en noindex : pas dans le plan du site
+      ...p.rubriques.filter((r) => !rubriqueVide(r)).map((r) => `/pays/${p.slug}/${r.slug}`),
       ...p.lecons.map((l) => `/pays/${p.slug}/lecons/${l.slug}`),
     ]),
   ];

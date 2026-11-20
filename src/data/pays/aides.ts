@@ -18,6 +18,10 @@ export const aDocumenter = (titre: string, detail = 'Aucune source fiable n’a 
   blocs: [alerteACompleter(detail)],
 });
 
+// Rubrique dont toutes les sections sont « à documenter » : sans contenu propre, elle reste visible mais hors index et hors plan du site
+export const rubriqueVide = (r: { sections: Section[] }) =>
+  r.sections.every((s) => s.blocs.length > 0 && s.blocs.every((b) => b.type === 'alerte' && b.titre === 'Section à compléter'));
+
 // Section « fiche officielle de sécurité à lire » quand seule l'adresse a pu être vérifiée
 export const securiteALire = (url: string, pays: string): Section => ({
   id: 'securite',

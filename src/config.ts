@@ -39,6 +39,11 @@ export const NOM_SITE = 'Voyages Malins';
 // Élision devant une voyelle : « le russe », « l’arabe » ; « leçons de russe », « leçons d’arabe »
 const VOYELLE = /^[aeiouyàâéèêëîïôûü]/i;
 export const leNomDeLangue = (nom: string) => (VOYELLE.test(nom) ? `l’${nom}` : `le ${nom}`);
+// Description meta : coupée au dernier mot avant 155 caractères (longueur affichée par Google)
+export const resumeMeta = (texte: string, max = 155) => (texte.length <= max ? texte : `${texte.slice(0, texte.lastIndexOf(' ', max - 1))}…`);
+
+// « du russe », « de l’anglais »
+export const duNomDeLangue = (nom: string) => (VOYELLE.test(nom) ? `de l’${nom}` : `du ${nom}`);
 export const deNomDeLangue = (nom: string) => (VOYELLE.test(nom) ? `d’${nom}` : `de ${nom}`);
 
 // Pays mis à la une sur l'accueil : les guides les plus riches (Finlande, seule fiche relue ; puis les plus fournis en contenu). La Russie y figure avec la mention « Voyage déconseillé ».

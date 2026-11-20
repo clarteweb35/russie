@@ -1,6 +1,6 @@
 # Avancement : Guide Russie
 
-Dernière mise à jour : 11 novembre 2026. Ce fichier est mis à jour à la fin de chaque session de travail. Les sections les plus basses sont les plus récentes ; les tableaux du début sont l'historique du guide Russie d'origine.
+Dernière mise à jour : 20 novembre 2026. Ce fichier est mis à jour à la fin de chaque session de travail. Les sections les plus basses sont les plus récentes ; les tableaux du début sont l'historique du guide Russie d'origine.
 
 **Production** : https://voyagesmalins.fr, en ligne le 7 novembre 2026 (déploiement automatique à chaque push sur `main` ; l'ancienne adresse github.io redirige). **À corriger** : `www.voyagesmalins.fr` redirige vers l'adresse sans www, mais le canonique et le plan du site déclarent encore www : mettre la variable de dépôt `DOMAINE` à `voyagesmalins.fr` puis relancer le déploiement.
 **Note d'architecture** : 90 / 100 le 7 novembre 2026 (76 avant la remise à plat ; dette restante dans `.ai/SPEC_FONCTIONNALITES.md`, §6)
@@ -242,3 +242,10 @@ Actions qui rapporteraient le plus : (1) accueil allégé (ne rendre que les gui
 ## 11 novembre 2026 : accueil allégé (SPEC §33)
 - Fait et publié : liste des 194 pays déplacée sur `/pays/`, recherche partagée depuis un bloc JSON. Accueil : 1 477 → 216 éléments, 117 → 61 Ko. `npm test` OK (2 685 pages). Captures vérifiées (accueil, `/pays/`).
 - À faire : mesurer l'EcoIndex réel de l'accueil en ligne ; alléger les drapeaux SVG dans le script d'import (sprite ou miniatures) ; tester la recherche au clavier et le filtre par région sur téléphone.
+
+## 20 novembre 2026 : référencement (pages vides et descriptions)
+
+- Les rubriques pays dont toutes les sections sont « À documenter » (249 pages : vivre, paiements, travailler, langue et culture) sont en `noindex, follow` et retirées du plan du site (`rubriqueVide()` dans `src/data/pays/aides.ts`). Elles redeviennent indexées automatiquement dès qu'une section reçoit du contenu.
+- Descriptions meta propres aux leçons, listes de leçons, pages sources, rubriques (avec le nom du pays) et pages Russie : 0 description en double parmi les pages indexables (1 332 avant). Coupe à 155 caractères par `resumeMeta()` (`src/config.ts`).
+- Correction : « les bases de l’anglais » au lieu de « du anglais » (`duNomDeLangue()`).
+- Vérifié en ligne le 20/11 : le canonique de l'accueil est bien `https://voyagesmalins.fr/` (action 6 ci-dessus faite).

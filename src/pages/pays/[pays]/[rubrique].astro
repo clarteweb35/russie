@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Sections from '../../../components/Sections.astro';
 import { paysComplets } from '../../../data/pays';
 import { parIso, contextePays } from '../../../data/monde';
+import { rubriqueVide } from '../../../data/pays/aides';
+import { resumeMeta } from '../../../config';
 
 
 export function getStaticPaths() {
@@ -11,7 +13,7 @@ export function getStaticPaths() {
 const { p, r } = Astro.props;
 const ctx = contextePays(parIso(p.iso)!);
 ---
-<Base title={r.titre} description={r.intro} marque={`Guide ${p.nom}`} {...ctx} fil={[{ label: p.nom, href: `/pays/${p.slug}` }, { label: r.titre }]} verifie={p.verifie}>
+<Base title={r.titre} description={resumeMeta(`${r.titre.includes(p.nom) ? r.titre : `${r.titre} (${p.nom})`} : ${r.intro}`)} noindex={rubriqueVide(r)} marque={`Guide ${p.nom}`} {...ctx} fil={[{ label: p.nom, href: `/pays/${p.slug}` }, { label: r.titre }]} verifie={p.verifie}>
   <h1>{r.titre}</h1>
   <p class="lead">{r.intro}</p>
   <Sections sections={r.sections} />

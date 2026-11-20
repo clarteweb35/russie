@@ -1,5 +1,6 @@
 import type { Lecon, Media, PaysComplet, Section } from './types';
 import { diplo } from './aides';
+import { duNomDeLangue } from '../../config';
 import { leconsType, rubriquesType } from './modele';
 import type { TraductionsLecons } from './modele';
 import { LECONS_ANGLAIS } from './anglais';
@@ -275,7 +276,7 @@ const construire = ([iso, article, cle, medias]: Ligne): PaysComplet => {
       },
       entree: sectionEntree,
       introLangue: p
-        ? `Langue(s) du pays : ${langues}. Les leçons donnent les bases du ${p.langue.nom}. ${p.note}${noteLocale}`
+        ? `Langue(s) du pays : ${langues}. Les leçons donnent les bases ${duNomDeLangue(p.langue.nom)}. ${p.note}${noteLocale}`
         : `Langue(s) du pays : ${langues || 'non renseignée'}. Les leçons de langue ne sont pas encore disponibles pour ce pays.`,
       langue: [],
     }),
